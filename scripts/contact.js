@@ -10,3 +10,5 @@ function submitP() {
   contactPage.textContent = "Thank you for your message";
   contactPage.style.fontSize = "24px";
 }
+
+console.log(calculate);
