@@ -5,13 +5,15 @@
 
 let costPerDay = 0;
 let daysSelected = 0;
-let calculatedCost = document.getElementById("calculated-cost");
+let calculatedCost = 0;
 
 const monday = document.getElementById("monday");
 const tuesday = document.getElementById("tuesday");
 const wednesday = document.getElementById("wednesday");
 const thursday = document.getElementById("thursday");
 const friday = document.getElementById("friday");
+const saturday = document.getElementById("saturday");
+const sunday = document.getElementById("sunday");
 
 const full = document.getElementById("full");
 const half = document.getElementById("half");
@@ -34,6 +36,8 @@ tuesday.addEventListener("click", () => selectDay(tuesday));
 wednesday.addEventListener("click", () => selectDay(wednesday));
 thursday.addEventListener("click", () => selectDay(thursday));
 friday.addEventListener("click", () => selectDay(friday));
+saturday.addEventListener("click", () => selectDay(saturday));
+sunday.addEventListener("click", () => selectDay(sunday));
 
 /********* clear days *********/
 // when the clear-button is clicked, the "clicked" class is removed from all days, any other relevant variables are reset, and the calculated cost is set to 0.
@@ -44,8 +48,10 @@ clearButton.addEventListener("click", () => {
   wednesday.classList.remove("clicked");
   thursday.classList.remove("clicked");
   friday.classList.remove("clicked");
+  saturday.classList.remove("clicked");
+  sunday.classList.remove("clicked");
   daysSelected = 0;
-  calculate();
+  calculatedCost = 0;
 });
 
 /********* change rate *********/
@@ -64,7 +70,7 @@ full.addEventListener("click", () => {
   costPerDay = 35;
   full.classList.add("clicked");
   half.classList.remove("clicked");
-  calculate();
+  calculate;
 });
 
 /********* calculate *********/
@@ -73,5 +79,3 @@ full.addEventListener("click", () => {
 function calculate() {
   calculatedCost.innerHTML = costPerDay * daysSelected;
 }
-
-console.log(calculate);
